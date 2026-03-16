@@ -11,6 +11,8 @@ int main()
     if ( !win ) 
     {
 	    std::cout << "Failed to create a window! Error: " << SDL_GetError() << std::endl;
+        SDL_Quit();
+        return 1;
     }
 
     SDL_Surface* winSurface = SDL_GetWindowSurface(win);
@@ -19,12 +21,23 @@ int main()
 
     SDL_UpdateWindowSurface(win);
 
+    bool keepRunning = true;
+    SDL_Event event;
+    while(keepRunning)
+    {
+        while(SDL_PollEvent(&event))
+        {
+            if (event.type == SDL_QUIT)
+            {
+                keepRunning = false;
+            }
+        }
+    }
 
     SDL_DestroyWindow( win );
     win = NULL;
     winSurface = NULL;
 
-    SDL_Quit();
 
     return 0;
 }
