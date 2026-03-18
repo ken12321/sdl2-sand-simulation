@@ -1,12 +1,18 @@
 #include <iostream>
 #include <SDL2/SDL.h>
-
+#include "grid.h"
 
 int main()
 {
+    const int width = 640;
+    const int height = 480;
+
+    
+    Grid grid(width, height);
+
     SDL_Init( SDL_INIT_EVERYTHING );
 
-    SDL_Window* win = SDL_CreateWindow("my window", 100, 100, 640, 480, SDL_WINDOW_SHOWN);
+    SDL_Window* win = SDL_CreateWindow("my window", 100, 100, width, height, SDL_WINDOW_SHOWN);
 
     if ( !win ) 
     {
